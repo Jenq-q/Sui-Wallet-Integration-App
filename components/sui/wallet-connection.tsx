@@ -7,8 +7,9 @@ import {
   useSuiClientQuery,
 } from "@mysten/dapp-kit";
 import { useEffect } from "react";
-import { Card, CardTitle, CardContent, CardHeader } from "./ui/card";
+import { Card, CardTitle, CardContent, CardHeader } from "../ui/card";
 import { toast } from "sonner";
+import { SendTransaction } from "./send-transaction";
 
 export function WalletConnection() {
   const { currentWallet, connectionStatus } = useCurrentWallet();
@@ -50,6 +51,22 @@ export function WalletConnection() {
     }
   }, [account?.address]);
 
+  useEffect(() => {
+    if (!currentWallet?.chains?.[0]) toast.info("Unknown Network");
+    else if (currentWallet?.chains?.[0].includes("mainnet"))
+      toast.success("Wallet Connected", {
+        description: `Connected to mainnet`,
+      });
+    else if (currentWallet?.chains?.[0].includes("testnet"))
+      toast.success("Wallet Connected", {
+        description: `Connected to testnet`,
+      });
+    else if (currentWallet?.chains?.[0].includes("devnet"))
+      toast.success("Wallet Connected", {
+        description: `Connected to devnet`,
+      });
+  }, [currentWallet?.chains?.[0]]);
+
   if (!account) {
     return (
       <Card>
@@ -90,7 +107,16 @@ export function WalletConnection() {
 
         <div>
           <label>Network</label>
-          <p>Testnet</p>
+          <p>
+            {(() => {
+              const chainId = currentWallet?.chains?.[0];
+              if (!chainId) return "Unknown Network";
+              if (chainId.includes("mainnet")) return "Sui Mainnet";
+              if (chainId.includes("testnet")) return "Sui Testnet";
+              if (chainId.includes("devnet")) return "Sui Devnet";
+              return chainId;
+            })()}
+          </p>
         </div>
 
         <div>
@@ -107,6 +133,8 @@ export function WalletConnection() {
             </p>
           )}
         </div>
+
+        <SendTransaction />
 
         <ConnectButton />
       </CardContent>
