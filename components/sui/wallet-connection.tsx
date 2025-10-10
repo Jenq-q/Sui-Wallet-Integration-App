@@ -6,10 +6,9 @@ import {
   useCurrentAccount,
   useSuiClientQuery,
 } from "@mysten/dapp-kit";
-import { useEffect } from "react";
-import { Card, CardTitle, CardContent, CardHeader } from "../ui/card";
+import { useEffect, useState } from "react";
+import { Card, CardTitle, CardContent, CardHeader } from "@/components/ui/card";
 import { toast } from "sonner";
-import { SendTransaction } from "./send-transaction";
 
 export function WalletConnection() {
   const { currentWallet, connectionStatus } = useCurrentWallet();
@@ -18,7 +17,6 @@ export function WalletConnection() {
   const {
     data: balance,
     isLoading,
-    isError,
     error,
   } = useSuiClientQuery(
     "getBalance",
@@ -26,16 +24,25 @@ export function WalletConnection() {
     { enabled: !!account }
   );
 
-  useEffect(() => {
-    if (isError && error) {
-      toast.error(`Error fetching balance: ${error.message}`);
-    }
-    if (connectionStatus === "disconnected") {
-      toast.info("Please connect your wallet.");
-    }
-  }, [isError, error, connectionStatus]);
+  //needs fix
+  // const [network, setNetwork] = useState("Unknown Network");
 
-  // Listen for account changes
+  // useEffect(() => {
+  //   const chainId = currentWallet?.chains?.[0];
+  //   if (!chainId) {
+  //     setNetwork("Unknown Network");
+  //   } else if (chainId.includes("mainnet")) {
+  //     setNetwork("Sui Mainnet");
+  //   } else if (chainId.includes("testnet")) {
+  //     setNetwork("Sui Testnet");
+  //   } else if (chainId.includes("devnet")) {
+  //     setNetwork("Sui Devnet");
+  //   } else {
+  //     setNetwork(chainId);
+  //   }
+  // }, [currentWallet?.chains?.[0]]);
+
+  // Only notify on account changes
   useEffect(() => {
     if (account) {
       toast.success("Account Connected", {
@@ -44,28 +51,12 @@ export function WalletConnection() {
           6
         )}...${account.address.slice(-4)}`,
       });
-    } else {
+    } else if (connectionStatus === "disconnected") {
       toast.info("Account Disconnected", {
         description: "Your wallet has been disconnected",
       });
     }
-  }, [account?.address]);
-
-  useEffect(() => {
-    if (!currentWallet?.chains?.[0]) toast.info("Unknown Network");
-    else if (currentWallet?.chains?.[0].includes("mainnet"))
-      toast.success("Wallet Connected", {
-        description: `Connected to mainnet`,
-      });
-    else if (currentWallet?.chains?.[0].includes("testnet"))
-      toast.success("Wallet Connected", {
-        description: `Connected to testnet`,
-      });
-    else if (currentWallet?.chains?.[0].includes("devnet"))
-      toast.success("Wallet Connected", {
-        description: `Connected to devnet`,
-      });
-  }, [currentWallet?.chains?.[0]]);
+  }, [account?.address, connectionStatus]);
 
   if (!account) {
     return (
@@ -89,6 +80,7 @@ export function WalletConnection() {
       </Card>
     );
   }
+
   return (
     <Card>
       <CardHeader>
@@ -126,17 +118,12 @@ export function WalletConnection() {
           ) : error ? (
             <p>Error loading balance</p>
           ) : (
-            //MIST to SUI conversion
             <p>
               {(Number(balance?.totalBalance || 0) / 1_000_000_000).toFixed(4)}{" "}
               SUI
             </p>
           )}
         </div>
-
-        <SendTransaction />
-
-        <ConnectButton />
       </CardContent>
     </Card>
   );

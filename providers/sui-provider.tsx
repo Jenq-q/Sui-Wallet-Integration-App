@@ -1,5 +1,6 @@
 "use client";
 
+import "@mysten/dapp-kit/dist/index.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   createNetworkConfig,
