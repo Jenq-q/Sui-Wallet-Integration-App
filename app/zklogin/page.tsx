@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 
 export default function ZkLoginPage() {
   const router = useRouter();
@@ -51,49 +52,68 @@ export default function ZkLoginPage() {
   }
 
   return (
-    <main>
-      <div>
+    <main className="min-h-screen flex flex-col bg-gradient-to-br from-slate-800 via-white-700 via-white-600 via-white-300 via-white-100 to-slate-10">
+      {/* Header */}
+      <div className="flex w-full max-w-4xl mx-auto items-center justify-between py-8">
         <div>
-          <div>
-            <h1>Sui Wallet dApp</h1>
-            <p>zkLogin (Google OAuth) Method</p>
-          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold mb-1 text-white">
+            Sui Wallet Integration App
+          </h1>
+          <p className="text-lg md:text-xl font-semibold text-gray-800 italic">
+            zkLogin (Google OAuth) Method
+          </p>
         </div>
+      </div>
 
-        <div>
-          <div>
-            <h3>Profile Information</h3>
+      <div className="w-full max-w-2xl mx-auto flex flex-col gap-2 pb-12">
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-xl">Profile Information</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
             {userInfo?.name && (
               <div>
-                <label>Name</label>
-                <p>{userInfo.name}</p>
+                <Label className="text-xs uppercase text-muted-foreground">
+                  Name
+                </Label>
+                <p className="font-medium">{userInfo.name}</p>
               </div>
             )}
 
             {userInfo?.email && (
               <div>
-                <label>Email</label>
-                <p>{userInfo.email}</p>
+                <Label className="text-xs uppercase text-muted-foreground">
+                  Email
+                </Label>
+                <p className="font-medium">{userInfo.email}</p>
               </div>
             )}
 
             <div>
-              <label>zkLogin Address</label>
-              <p>{userInfo?.address}</p>
+              <Label className="text-xs uppercase text-muted-foreground">
+                zkLogin Address
+              </Label>
+              <p className="font-mono break-all">{userInfo?.address}</p>
             </div>
 
-            <Button onClick={handleLogout}>Logout</Button>
-          </div>
+            <Button onClick={handleLogout} className="w-full">
+              Logout
+            </Button>
+          </CardContent>
+        </Card>
 
-          <div>
-            <h3>ToDos</h3>
-            <ul>
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-xl">ToDos</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="list-disc list-inside space-y-2 text-muted-foreground">
               <li>Add zklogin-send-transaction</li>
               <li>Add wallet balance</li>
               <li>Add recent Transactions</li>
             </ul>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

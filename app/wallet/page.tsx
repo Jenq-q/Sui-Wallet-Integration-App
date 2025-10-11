@@ -1,35 +1,54 @@
 "use client";
 
-import {
-  ConnectButton,
-  useCurrentAccount,
-  useCurrentWallet,
-} from "@mysten/dapp-kit";
+import { ConnectButton } from "@mysten/dapp-kit";
 import { WalletConnection } from "@/components/sui/wallet-connection";
 import { SendTransaction } from "@/components/sui/send-transaction";
 import { SuiSignIn } from "@/components/sui/sui-sign-in";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function WalletPage() {
   return (
-    <main>
-      <div>
+    <main className="min-h-screen flex flex-col bg-gradient-to-br from-slate-800 via-white-700 via-white-600 via-white-300 via-white-100 to-slate-10">
+      {/* Header */}
+      <div className="flex w-full max-w-4xl mx-auto items-center justify-between py-8">
         <div>
-          <div>
-            <h1>Sui Wallet dApp</h1>
-            <p>Wallet Connection Method</p>
-          </div>
-          <div>
-            <ConnectButton />
-          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold mb-1 text-white">
+            Sui Wallet Integration App
+          </h1>
+          <p className="text-lg md:text-xl font-semibold text-gray-800 italic">
+            Wallet Connection Method
+          </p>
         </div>
+        <div>
+          <ConnectButton />
+        </div>
+      </div>
 
-        <div>
-          <WalletConnection />
-          <SendTransaction />
-          <div>
+      <div className="w-full max-w-2xl mx-auto flex flex-col gap-8 pb-12">
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-xl">Wallet Details</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <WalletConnection />
+          </CardContent>
+        </Card>
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-xl">Send SUI</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <SendTransaction />
+          </CardContent>
+        </Card>
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle className="text-xl">Sui SSO Login</CardTitle>
+          </CardHeader>
+          <CardContent>
             <SuiSignIn />
-          </div>
-        </div>
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

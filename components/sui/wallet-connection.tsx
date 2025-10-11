@@ -7,6 +7,7 @@ import {
   useSuiClientQuery,
 } from "@mysten/dapp-kit";
 import { toast } from "sonner";
+import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
 
 export function WalletConnection() {
@@ -63,40 +64,48 @@ export function WalletConnection() {
   }, [account?.address]);
 
   return (
-    <section>
-      <h3>Connected Wallet</h3>
-
+    <div className="space-y-4">
       <div>
-        <label>Wallet</label>
-        <p>{currentWallet?.name || "Unknown Wallet"}</p>
+        <Label className="text-xs uppercase text-muted-foreground">
+          Wallet
+        </Label>
+        <div className="font-medium">
+          {currentWallet?.name || "Unknown Wallet"}
+        </div>
       </div>
-
       <div>
-        <label>Address</label>
-        <p>{account?.address}</p>
+        <Label className="text-xs uppercase text-muted-foreground">
+          Address
+        </Label>
+        <div className="font-mono break-all">{account?.address}</div>
       </div>
-
       <div>
-        <label>Network</label>
-        <p>
-          {network} //doesn't change network through slush as the chains don't
-          update; got it working once somehow but forgot how
-        </p>
+        <Label className="text-xs uppercase text-muted-foreground">
+          Network
+        </Label>
+        <div>
+          {network}{" "}
+          <div className="text-sm md:text-sm font-thin text-gray-800 italic">
+            Testnet //doesn't change network through slush as the chains don't
+            update; got it working once somehow but forgot how
+          </div>
+        </div>
       </div>
-
       <div>
-        <label>SUI Balance</label>
+        <Label className="text-xs uppercase text-muted-foreground">
+          SUI Balance
+        </Label>
         {isLoading ? (
-          <p>Loading...</p>
+          <div>Loading...</div>
         ) : error ? (
-          <p>Error loading balance</p>
+          <div className="text-red-600">Error loading balance</div>
         ) : (
-          <p>
+          <div className="font-semibold">
             {(Number(balance?.totalBalance || 0) / 1_000_000_000).toFixed(4)}{" "}
             SUI
-          </p>
+          </div>
         )}
       </div>
-    </section>
+    </div>
   );
 }

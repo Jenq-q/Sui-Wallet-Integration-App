@@ -8,7 +8,6 @@ import { jwtToAddress } from "@mysten/sui/zklogin";
 
 export default function AuthCallback() {
   const router = useRouter();
-  const [isProcessing, setIsProcessing] = useState(true);
 
   useEffect(() => {
     const handleCallback = async () => {
@@ -105,14 +104,14 @@ export default function AuthCallback() {
         });
 
         // Redirect to zklogin
-        setIsProcessing(false);
+
         router.push("/zklogin");
       } catch (error) {
         console.error("Auth callback error:", error);
         toast.error("Authentication Failed", {
           description: error instanceof Error ? error.message : "Unknown error",
         });
-        setIsProcessing(false);
+
         setTimeout(() => {
           router.push("/zklogin");
         }, 2000);
@@ -123,13 +122,45 @@ export default function AuthCallback() {
   }, [router]);
 
   return (
-    <div>
-      <div>
-        <h1>Sui Wallet dApp</h1>
-        <p>Full Stack Developer Internship Assignment</p>
+    <main className="min-h-screen flex flex-col bg-gradient-to-br from-slate-800 via-white-700 via-white-600 via-white-300 via-white-100 to-slate-10">
+      <style jsx>{`
+        @keyframes bounce-dots {
+          0%,
+          80%,
+          100% {
+            transform: translateY(0);
+            opacity: 0.5;
+          }
+          40% {
+            transform: translateY(-10px);
+            opacity: 1;
+          }
+        }
+        .dot-1 {
+          animation: bounce-dots 1.4s infinite;
+        }
+        .dot-2 {
+          animation: bounce-dots 1.4s infinite 0.2s;
+        }
+        .dot-3 {
+          animation: bounce-dots 1.4s infinite 0.4s;
+        }
+      `}</style>
+      <div className="flex-1 flex flex-col items-center justify-center">
+        <div className="text-center">
+          <div className="flex justify-center gap-2 mb-4">
+            <div className="w-4 h-4 bg-white rounded-full dot-1"></div>
+            <div className="w-4 h-4 bg-white rounded-full dot-2"></div>
+            <div className="w-4 h-4 bg-white rounded-full dot-3"></div>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold mb-4 text-white">
+            Processing Login...
+          </h1>
+          <p className="text-lg md:text-xl font-semibold text-gray-800">
+            Generating zero-knowledge proof (this may take 3-5 seconds)
+          </p>
+        </div>
       </div>
-      <h1>Processing Login...</h1>
-      <p>Generating zero-knowledge proof (this may take 3-5 seconds)</p>
-    </div>
+    </main>
   );
 }

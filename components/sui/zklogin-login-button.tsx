@@ -27,8 +27,12 @@ export function ZkLoginButton({ fullWidth = false }: ZkLoginButtonProps) {
   };
 
   return (
-    <Button onClick={handleClick} disabled={isLoading}>
-      {isLoading ? "Preparing zkLogin..." : "Login with Google (zkLogin)"}
+    <Button
+      onClick={handleClick}
+      disabled={isLoading}
+      style={{ minHeight: 41 }}
+    >
+      {isLoading ? "Preparing zkLogin..." : "Login with Google"}
     </Button>
   );
 }

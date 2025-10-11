@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useCurrentAccount, useSignPersonalMessage } from "@mysten/dapp-kit";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 
 export function SuiSignIn() {
   const account = useCurrentAccount();
@@ -68,56 +70,69 @@ export function SuiSignIn() {
 
   if (!account) {
     return (
-      <section>
-        <h3>Sui SSO Login</h3>
+      <div className="text-center text-muted-foreground">
         <p>Please connect your wallet first</p>
-      </section>
+      </div>
     );
   }
 
   return (
-    <section>
-      <h3>Sui SSO Login</h3>
-
+    <section className="space-y-4">
       {!isAuthenticated ? (
-        <div>
-          <p>Sign a message to authenticate with your Sui wallet</p>
-          <button onClick={handleLogin} disabled={isLoading}>
+        <div className="space-y-2">
+          <p className="text-muted-foreground text-sm">
+            Sign a message to authenticate with your Sui wallet
+          </p>
+          <Button onClick={handleLogin} disabled={isLoading} className="w-full">
             {isLoading ? "Signing..." : "Login with Sui"}
-          </button>
+          </Button>
         </div>
       ) : (
-        <div>
+        <div className="space-y-4">
           <div>
-            <p>Authenticated via Sui SSO</p>
-            <p>
+            <p className="font-medium text-green-700">
+              Authenticated via Sui SSO
+            </p>
+            <p className="text-sm text-muted-foreground">
               Welcome, {account.address.slice(0, 6)}...
               {account.address.slice(-4)}
             </p>
           </div>
 
-          <div>
+          <div className="space-y-2">
             <div>
-              <p>Address</p>
-              <p>{account.address}</p>
+              <Label className="text-xs uppercase text-muted-foreground">
+                Address
+              </Label>
+              <p className="font-mono break-all">{account.address}</p>
             </div>
 
             {authData && (
               <>
                 <div>
-                  <p>Signature</p>
-                  <p>{authData.signature.slice(0, 50)}...</p>
+                  <Label className="text-xs uppercase text-muted-foreground">
+                    Signature
+                  </Label>
+                  <p className="font-mono break-all text-xs">
+                    {authData.signature.slice(0, 50)}...
+                  </p>
                 </div>
 
                 <div>
-                  <p>Login Time</p>
-                  <p>{new Date(authData.timestamp).toLocaleString()}</p>
+                  <Label className="text-xs uppercase text-muted-foreground">
+                    Login Time
+                  </Label>
+                  <p className="text-xs">
+                    {new Date(authData.timestamp).toLocaleString()}
+                  </p>
                 </div>
               </>
             )}
           </div>
 
-          <button onClick={handleLogout}>Logout</button>
+          <Button variant="outline" onClick={handleLogout} className="w-full">
+            Logout
+          </Button>
         </div>
       )}
     </section>

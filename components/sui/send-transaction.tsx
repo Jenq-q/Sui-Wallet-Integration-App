@@ -93,63 +93,65 @@ export function SendTransaction() {
 
   if (!account) {
     return (
-      <div>
-        <h1>Send SUI Transaction</h1>
-
-        <div>
-          <p>Please connect your wallet first</p>
-        </div>
+      <div className="text-center text-muted-foreground">
+        <p>Please connect your wallet first</p>
       </div>
     );
   }
 
   return (
-    <div>
-      <h1>Send SUI</h1>
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleSend();
+      }}
+    >
       <div>
-        <div>
-          <Label htmlFor="recipient">Recipient Address</Label>
-          <Input
-            id="recipient"
-            placeholder="0x..."
-            value={recipient}
-            onChange={(e) => setRecipient(e.target.value)}
-            disabled={isPending}
-          />
-          <p>Enter a valid Sui address (66 characters starting with 0x)</p>
-        </div>
-
-        <div>
-          <Label htmlFor="amount">Amount (SUI)</Label>
-          <Input
-            id="amount"
-            type="number"
-            step="0.001"
-            min="0"
-            placeholder="0.1"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            disabled={isPending}
-          />
-        </div>
-
-        {lastDigest && (
-          <div>
-            <p>Last transaction digest: {lastDigest}</p>
-          </div>
-        )}
-
-        <Button onClick={handleSend} disabled={isPending}>
-          {isPending ? "Sending..." : "Send Transaction"}
-        </Button>
-
-        {isPending && (
-          <div>
-            <p>Transaction Pending...</p>
-            <p>Please approve in your wallet</p>
-          </div>
-        )}
+        <Label htmlFor="recipient" className="mb-2 block">
+          Recipient Address
+        </Label>
+        <Input
+          id="recipient"
+          placeholder="0x..."
+          value={recipient}
+          onChange={(e) => setRecipient(e.target.value)}
+          disabled={isPending}
+          className="mb-1"
+        />
+        <p className="text-xs text-muted-foreground">
+          Enter a valid Sui address (66 characters starting with 0x)
+        </p>
       </div>
-    </div>
+      <div>
+        <Label htmlFor="amount" className="mb-2 block">
+          Amount (SUI)
+        </Label>
+        <Input
+          id="amount"
+          type="number"
+          step="0.001"
+          min="0"
+          placeholder="0.1"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          disabled={isPending}
+        />
+      </div>
+      {lastDigest && (
+        <div className="text-xs text-green-700 bg-green-50 rounded p-2">
+          Last transaction digest:{" "}
+          <span className="font-mono break-all">{lastDigest}</span>
+        </div>
+      )}
+      <Button type="submit" disabled={isPending} className="w-full">
+        {isPending ? "Sending..." : "Send Transaction"}
+      </Button>
+      {isPending && (
+        <div className="text-xs text-yellow-700 bg-yellow-50 rounded p-2 text-center">
+          Transaction Pending... Please approve in your wallet
+        </div>
+      )}
+    </form>
   );
 }
