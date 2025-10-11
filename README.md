@@ -47,7 +47,9 @@ npm run dev
 
 ## Tech Stack
 
-- Next.js  
+- Next.js
+- TypeScript
+- Next.js App Router
 - Frontend:
 
   - React 18
@@ -59,6 +61,7 @@ npm run dev
 
   - @mysten/sui (Sui SDK)
   - @mysten/dapp-kit (wallet integration)
+  - @mysten/sui/zklogin
 
 - State Management & Data:
 
@@ -69,6 +72,11 @@ npm run dev
 
   - Google OAuth 2.0
   - Wallet signature signing
+  - jwt-decode
+
+- Notification
+  
+  -sonner 
 
 - Development:
 
