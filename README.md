@@ -26,7 +26,7 @@ npm install
 ```
 2. Create .env.local in your root directory:
 
--NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_client_id_here
+- NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_client_id_here
 Get a Client ID from Google Cloud Console if you want zkLogin.
 
 3. Start the dev server:
@@ -38,43 +38,43 @@ npm run dev
 
 ## How It Works
 
--Home Page: Choose how you want to login - wallet or Google
--Wallet Mode: See your balance, send transactions, sign messages
--Google Mode: Login with Google, see your profile and zkLogin address
--Testing
+- Home Page: Choose how you want to login - wallet or Google
+- Wallet Mode: See your balance, send transactions, sign messages
+- Google Mode: Login with Google, see your profile and zkLogin address
+- Testing
   -Get free testnet SUI: [faucet.suiscan.xyz/  ](https://faucet.sui.io)
 
 ## Tech Stack
 
--Next.js  
--Frontend:
+- Next.js  
+- Frontend:
 
-  -React 18
-  -TypeScript
-  -Tailwind CSS
-  -shadcn/ui
+  - React 18
+  - TypeScript
+  - Tailwind CSS
+  - shadcn/ui
 
--Blockchain:
+- Blockchain:
 
-  -@mysten/sui (Sui SDK)
-  -@mysten/dapp-kit (wallet integration)
+  - @mysten/sui (Sui SDK)
+  - @mysten/dapp-kit (wallet integration)
 
--State Management & Data:
+- State Management & Data:
 
-  -@tanstack/react-query (React Query)
-  -React hooks (useState, useEffect, useRef)
+  - @tanstack/react-query (React Query)
+  - React hooks (useState, useEffect, useRef)
 
--Authentication:
+- Authentication:
 
-  -Google OAuth 2.0
-  -Wallet signature signing
+  - Google OAuth 2.0
+  - Wallet signature signing
 
--Development:
+- Development:
 
-  -Node.js
-  -npm
+  - Node.js
+  - npm
 
--Deployment:
+- Deployment:
 
-  -Vercel
+  - Vercel
 
