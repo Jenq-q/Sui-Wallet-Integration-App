@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
 
 export function WalletConnection() {
-  const { currentWallet, connectionStatus } = useCurrentWallet();
+  const { currentWallet } = useCurrentWallet();
   const account = useCurrentAccount();
   const router = useRouter();
   const prevAddressRef = useRef<string | null>(null);
@@ -86,8 +86,8 @@ export function WalletConnection() {
         <div>
           {network}{" "}
           <div className="text-sm md:text-sm font-thin text-gray-800 italic">
-            Testnet //doesn't change network through slush as the chains don't
-            update; got it working once somehow but forgot how
+            Testnet //doesn&apos;t change network through slush as the chains
+            don&apos;t update; got it working once somehow but forgot how
           </div>
         </div>
       </div>
