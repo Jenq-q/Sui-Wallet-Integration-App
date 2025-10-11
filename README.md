@@ -79,3 +79,22 @@ npm run dev
 
   - Vercel
 
+## Screenshots: 
+<img width="1311" height="644" alt="image" src="https://github.com/user-attachments/assets/cc579b37-0608-46a4-9b00-851545ea924b" />
+<img width="1287" height="651" alt="image" src="https://github.com/user-attachments/assets/2c239565-b3a3-4238-bf47-f7425cd187f1" />
+<img width="1284" height="633" alt="image" src="https://github.com/user-attachments/assets/f1f5eb8f-ab76-4297-be65-aeaba4c8065f" />
+<img width="914" height="537" alt="image" src="https://github.com/user-attachments/assets/8231e40a-c159-4946-bf52-ed54599a1188" />
+<img width="1000" height="562" alt="image" src="https://github.com/user-attachments/assets/fd2872dd-4c2e-43d9-b2c4-679edebe1ae8" />
+<img width="974" height="543" alt="image" src="https://github.com/user-attachments/assets/8176893e-c633-4224-9161-424e4dfbe7d3" />
+<img width="1001" height="590" alt="image" src="https://github.com/user-attachments/assets/e8ebe431-b2c0-42fb-ab7e-eb978391b845" />
+<img width="982" height="383" alt="image" src="https://github.com/user-attachments/assets/6a236f5f-da33-400e-9f86-3a30a65e28d6" />
+<img width="1081" height="521" alt="image" src="https://github.com/user-attachments/assets/51726722-bde5-4f9e-87fb-2a64290c73d7" />
+<img width="844" height="638" alt="image" src="https://github.com/user-attachments/assets/0c5f5798-e5dc-4d01-823a-ebd53afd5c56" />
+
+
+
+
+
+
+
+
