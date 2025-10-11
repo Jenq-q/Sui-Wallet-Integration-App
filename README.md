@@ -26,7 +26,7 @@ npm install
 ```
 2. Create .env.local in your root directory:
 
-NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_client_id_here
+-NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_client_id_here
 Get a Client ID from Google Cloud Console if you want zkLogin.
 
 3. Start the dev server:
@@ -36,7 +36,7 @@ npm run dev
 ```
 4. Open http://localhost:3000
 
-##How It Works
+## How It Works
 
 -Home Page: Choose how you want to login - wallet or Google
 -Wallet Mode: See your balance, send transactions, sign messages
@@ -44,7 +44,7 @@ npm run dev
 -Testing
   -Get free testnet SUI: https://faucet.suiscan.xyz/  
 
-##Tech Stack
+## Tech Stack
 
 -Next.js  
 -Frontend:
