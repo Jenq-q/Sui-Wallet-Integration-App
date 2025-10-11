@@ -4,21 +4,27 @@ import { useState } from "react";
 import {
   useSignAndExecuteTransaction,
   useCurrentAccount,
+  useSuiClientQuery,
 } from "@mysten/dapp-kit";
-import { Transaction } from "@mysten/sui/transactions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
+import { Transaction } from "@mysten/sui/transactions";
 
 export function SendTransaction() {
   const account = useCurrentAccount();
   const { mutate: signAndExecuteTransaction } = useSignAndExecuteTransaction();
+  const { refetch } = useSuiClientQuery(
+    "getBalance",
+    { owner: account?.address || "" },
+    { enabled: !!account }
+  );
 
   const [recipient, setRecipient] = useState("");
   const [amount, setAmount] = useState("");
   const [isPending, setIsPending] = useState(false);
+  const [lastDigest, setLastDigest] = useState<string | null>(null);
 
   const handleSend = () => {
     //validators
@@ -64,10 +70,15 @@ export function SendTransaction() {
           toast.success("Transaction Successful!", {
             description: `Digest: ${result.digest}`,
           });
+          setLastDigest(result.digest);
 
           setRecipient("");
           setAmount("");
           setIsPending(false);
+
+          setTimeout(() => {
+            refetch();
+          }, 1000); // Wait 1 seconds for blockchain to update
         },
         onError: (error) => {
           console.error("Transaction failed:", error);
@@ -82,23 +93,20 @@ export function SendTransaction() {
 
   if (!account) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Send SUI Transaction</CardTitle>
-        </CardHeader>
-        <CardContent>
+      <div>
+        <h1>Send SUI Transaction</h1>
+
+        <div>
           <p>Please connect your wallet first</p>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     );
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Send SUI</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <div>
+      <h1>Send SUI</h1>
+      <div>
         <div>
           <Label htmlFor="recipient">Recipient Address</Label>
           <Input
@@ -125,6 +133,12 @@ export function SendTransaction() {
           />
         </div>
 
+        {lastDigest && (
+          <div>
+            <p>Last transaction digest: {lastDigest}</p>
+          </div>
+        )}
+
         <Button onClick={handleSend} disabled={isPending}>
           {isPending ? "Sending..." : "Send Transaction"}
         </Button>
@@ -135,7 +149,7 @@ export function SendTransaction() {
             <p>Please approve in your wallet</p>
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

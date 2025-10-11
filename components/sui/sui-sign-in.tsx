@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { useCurrentAccount, useSignPersonalMessage } from "@mysten/dapp-kit";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 export function SuiSignIn() {
@@ -28,23 +26,18 @@ export function SuiSignIn() {
 
     setIsLoading(true);
 
-    // Create a message to sign
     const timestamp = Date.now();
     const message = `Sign this message to authenticate with Sui.\n\nTimestamp: ${timestamp}\nAddress: ${account.address}`;
 
     signMessage(
-      {
-        message: new TextEncoder().encode(message),
-      },
+      { message: new TextEncoder().encode(message) },
       {
         onSuccess: (result) => {
-          // Store auth data
           const data = {
             address: account.address,
             timestamp,
             signature: result.signature,
           };
-
           setAuthData(data);
           setIsAuthenticated(true);
           setIsLoading(false);
@@ -75,70 +68,58 @@ export function SuiSignIn() {
 
   if (!account) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Step 3: Sui SSO Login</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p>Please connect your wallet first</p>
-        </CardContent>
-      </Card>
+      <section>
+        <h3>Sui SSO Login</h3>
+        <p>Please connect your wallet first</p>
+      </section>
     );
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Step 3: Sui SSO Login</CardTitle>
-      </CardHeader>
-      <CardContent>
-        {!isAuthenticated ? (
+    <section>
+      <h3>Sui SSO Login</h3>
+
+      {!isAuthenticated ? (
+        <div>
+          <p>Sign a message to authenticate with your Sui wallet</p>
+          <button onClick={handleLogin} disabled={isLoading}>
+            {isLoading ? "Signing..." : "Login with Sui"}
+          </button>
+        </div>
+      ) : (
+        <div>
           <div>
-            <p>Sign a message to authenticate with your Sui wallet</p>
-            <Button onClick={handleLogin} disabled={isLoading}>
-              {isLoading ? "Signing..." : "Login with Sui"}
-            </Button>
+            <p>Authenticated via Sui SSO</p>
+            <p>
+              Welcome, {account.address.slice(0, 6)}...
+              {account.address.slice(-4)}
+            </p>
           </div>
-        ) : (
+
           <div>
-            {/* Authenticated State */}
             <div>
-              <p>Authenticated via Sui SSO</p>
-              <p>
-                Welcome, {account.address.slice(0, 6)}...
-                {account.address.slice(-4)}
-              </p>
+              <p>Address</p>
+              <p>{account.address}</p>
             </div>
 
-            {/* Profile Information */}
-            <div>
-              <div>
-                <p>Address</p>
-                <p>{account.address}</p>
-              </div>
+            {authData && (
+              <>
+                <div>
+                  <p>Signature</p>
+                  <p>{authData.signature.slice(0, 50)}...</p>
+                </div>
 
-              {authData && (
-                <>
-                  <div>
-                    <p>Signature</p>
-                    <p>{authData.signature.slice(0, 50)}...</p>
-                  </div>
-
-                  <div>
-                    <p>Login Time</p>
-                    <p>{new Date(authData.timestamp).toLocaleString()}</p>
-                  </div>
-                </>
-              )}
-            </div>
-
-            {/* Logout Button */}
-            <Button onClick={handleLogout} variant="outline">
-              Logout
-            </Button>
+                <div>
+                  <p>Login Time</p>
+                  <p>{new Date(authData.timestamp).toLocaleString()}</p>
+                </div>
+              </>
+            )}
           </div>
-        )}
-      </CardContent>
-    </Card>
+
+          <button onClick={handleLogout}>Logout</button>
+        </div>
+      )}
+    </section>
   );
 }
