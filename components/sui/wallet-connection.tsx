@@ -32,6 +32,10 @@ export function WalletConnection() {
   const [network, setNetwork] = useState("Unknown Network");
   const chainId = currentWallet?.chains?.[0];
   useEffect(() => {
+    console.log("All chains available from wallet:", currentWallet?.chains);
+  }, [currentWallet]);
+
+  useEffect(() => {
     console.log("chainId changed:", chainId);
     if (!chainId) {
       setNetwork("Unknown Network");
@@ -91,7 +95,7 @@ export function WalletConnection() {
           {network}{" "}
           <div className="text-sm md:text-sm font-thin text-gray-800 italic">
             Testnet //doesn&apos;t change network through slush as the chains
-            don&apos;t update; got it working once somehow but forgot how
+            don&apos;t update, the chains always have all four networks all the time; got it working once somehow but forgot how
           </div>
         </div>
       </div>
