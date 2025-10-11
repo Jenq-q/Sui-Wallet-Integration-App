@@ -120,3 +120,27 @@
     @apply bg-background text-foreground;
   }
 }
+
+[data-sonner-toast] {
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+[data-sonner-toast] [data-description] {
+  color: var(--foreground);
+}
+
+[data-sonner-toast][data-type="success"] {
+  background-color: var(--chart-4);
+  color: var(--sidebar-primary-foreground);
+}
+
+[data-sonner-toast][data-type="error"] {
+  background-color: var(--destructive);
+  color: var(--primary-foreground);
+}
+
+[data-sonner-toast] [data-description] {
+  color: var(--foreground) !important;
+}
