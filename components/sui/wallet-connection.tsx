@@ -10,12 +10,14 @@ import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
 
+// Displays current wallet and account details, including SUI balance and network info
 export function WalletConnection() {
   const { currentWallet } = useCurrentWallet();
   const account = useCurrentAccount();
   const router = useRouter();
   const prevAddressRef = useRef<string | null>(null);
 
+  // Query balance from the blockchain for the connected account
   const {
     data: balance,
     isLoading,
@@ -26,6 +28,7 @@ export function WalletConnection() {
     { enabled: !!account }
   );
 
+  // Determine network name based on chainId
   const [network, setNetwork] = useState("Unknown Network");
   const chainId = currentWallet?.chains?.[0];
   useEffect(() => {
@@ -43,6 +46,7 @@ export function WalletConnection() {
     }
   }, [chainId]);
 
+  // Monitor account changes and trigger toast notifications and redirection
   useEffect(() => {
     if (!account) {
       if (prevAddressRef.current) {

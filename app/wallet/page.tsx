@@ -6,10 +6,11 @@ import { SendTransaction } from "@/components/sui/send-transaction";
 import { SuiSignIn } from "@/components/sui/sui-sign-in";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+// Main wallet page displaying wallet connection, send transaction, and SSO login sections
 export default function WalletPage() {
   return (
     <main className="min-h-screen flex flex-col bg-gradient-to-br from-slate-800 via-white-700 via-white-600 via-white-300 via-white-100 to-slate-10">
-      {/* Header */}
+      {/* Header with app title and Connect wallet button */}
       <div className="flex w-full max-w-4xl mx-auto items-center justify-between py-8">
         <div>
           <h1 className="text-3xl md:text-4xl font-extrabold mb-1 text-white">

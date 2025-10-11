@@ -5,10 +5,12 @@ import { ZkLoginButton } from "@/components/sui/zklogin-login-button";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
+// Home page showing options to connect wallet or use zkLogin Google OAuth method
 export default function Home() {
   const account = useCurrentAccount();
   const router = useRouter();
 
+  // If wallet is connected, automatically redirect to Wallet page
   useEffect(() => {
     if (account) {
       router.push("/wallet");

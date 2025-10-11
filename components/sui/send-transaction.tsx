@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Transaction } from "@mysten/sui/transactions";
 
+// Component to send SUI tokens to recipient addresses via user's connected wallet
 export function SendTransaction() {
   const account = useCurrentAccount();
   const { mutate: signAndExecuteTransaction } = useSignAndExecuteTransaction();
@@ -54,12 +55,14 @@ export function SendTransaction() {
     setIsPending(true);
 
     const tx = new Transaction();
-
+    // Convert amount to mist (1 SUI = 10^9 mist)
     const amountInMist = Math.floor(amountNum * 1_000_000_000);
 
+    // Split gas coin to use required amount for transfer
     const [coin] = tx.splitCoins(tx.gas, [amountInMist]);
     tx.transferObjects([coin], recipient);
 
+    // Execute signing and transaction sending
     signAndExecuteTransaction(
       {
         transaction: tx,
@@ -76,6 +79,7 @@ export function SendTransaction() {
           setAmount("");
           setIsPending(false);
 
+          // Refetch updated user balance
           setTimeout(() => {
             refetch();
           }, 1000); // Wait 1 seconds for blockchain to update

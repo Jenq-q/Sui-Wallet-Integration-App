@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { initiateZkLogin } from "@/lib/zklogin";
 
+// Button component to initiate Google OAuth zkLogin flow and redirect to login URL
 interface ZkLoginButtonProps {
   fullWidth?: boolean;
 }
@@ -12,6 +13,7 @@ interface ZkLoginButtonProps {
 export function ZkLoginButton({ fullWidth = false }: ZkLoginButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
 
+  // On click, request login URL and redirect user
   const handleClick = async () => {
     try {
       setIsLoading(true);

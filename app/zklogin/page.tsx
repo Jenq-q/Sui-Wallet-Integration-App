@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 
+// Page component for displaying authenticated user's zkLogin profile info
 export default function ZkLoginPage() {
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -16,11 +17,13 @@ export default function ZkLoginPage() {
     name?: string;
   } | null>(null);
 
+  // On mount, retrieve session storage data for authentication
   useEffect(() => {
     const savedAddress = sessionStorage.getItem("zklogin_address");
     const savedEmail = sessionStorage.getItem("zklogin_email");
     const savedName = sessionStorage.getItem("zklogin_name");
 
+    // If address found, user is authenticated; else redirect to home
     if (savedAddress) {
       setIsAuthenticated(true);
       setUserInfo({
@@ -33,6 +36,7 @@ export default function ZkLoginPage() {
     }
   }, [router]);
 
+  // Logout handler clears session storage and redirects to home
   const handleLogout = () => {
     setIsAuthenticated(false);
     setUserInfo(null);
@@ -48,12 +52,12 @@ export default function ZkLoginPage() {
   };
 
   if (!isAuthenticated) {
-    return null;
+    return null; // Render nothing while redirecting
   }
 
   return (
     <main className="min-h-screen flex flex-col bg-gradient-to-br from-slate-800 via-white-700 via-white-600 via-white-300 via-white-100 to-slate-10">
-      {/* Header */}
+      {/* Header showing app name and login method */}
       <div className="flex w-full max-w-4xl mx-auto items-center justify-between py-8">
         <div>
           <h1 className="text-3xl md:text-4xl font-extrabold mb-1 text-white">
@@ -65,6 +69,7 @@ export default function ZkLoginPage() {
         </div>
       </div>
 
+      {/* Profile info card showing user's details from zkLogin */}
       <div className="w-full max-w-2xl mx-auto flex flex-col gap-2 pb-12">
         <Card className="shadow-lg">
           <CardHeader>

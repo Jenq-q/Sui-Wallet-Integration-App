@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
+// Component providing Sui wallet sign-in using personal message signature for authentication
 export function SuiSignIn() {
   const account = useCurrentAccount();
   const { mutate: signMessage } = useSignPersonalMessage();
@@ -15,9 +16,10 @@ export function SuiSignIn() {
     address: string;
     timestamp: number;
     signature: string;
-  } | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  } | null>(null); // Store authentication details (address, timestamp, and signature)
+  const [isLoading, setIsLoading] = useState(false); // Loading state for signing
 
+  // Trigger signing of personalized message to authenticate user
   const handleLogin = () => {
     if (!account) {
       toast.error("No Wallet Connected", {
@@ -27,13 +29,15 @@ export function SuiSignIn() {
     }
 
     setIsLoading(true);
-
+    // Prepare message containing timestamp and user's address for signing
     const timestamp = Date.now();
     const message = `Sign this message to authenticate with Sui.\n\nTimestamp: ${timestamp}\nAddress: ${account.address}`;
 
+    // Request signature of the message
     signMessage(
       { message: new TextEncoder().encode(message) },
       {
+        // On success, store authentication data and update state
         onSuccess: (result) => {
           const data = {
             address: account.address,
@@ -60,6 +64,7 @@ export function SuiSignIn() {
     );
   };
 
+  // Logs out the user and clears authentication state
   const handleLogout = () => {
     setIsAuthenticated(false);
     setAuthData(null);
@@ -68,6 +73,7 @@ export function SuiSignIn() {
     });
   };
 
+  // Show prompt if no wallet is connected
   if (!account) {
     return (
       <div className="text-center text-muted-foreground">
@@ -78,7 +84,7 @@ export function SuiSignIn() {
 
   return (
     <section className="space-y-4">
-      {!isAuthenticated ? (
+      {!isAuthenticated ? ( // Show login button if not authenticated
         <div className="space-y-2">
           <p className="text-muted-foreground text-sm">
             Sign a message to authenticate with your Sui wallet
@@ -88,6 +94,7 @@ export function SuiSignIn() {
           </Button>
         </div>
       ) : (
+        // Show authenticated user details and logout button
         <div className="space-y-4">
           <div>
             <p className="font-medium text-green-700">

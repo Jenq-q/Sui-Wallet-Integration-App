@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { jwtDecode } from "jwt-decode";
 import { jwtToAddress } from "@mysten/sui/zklogin";
 
+// This page handles authentication callback from Google OAuth for zkLogin
 export default function AuthCallback() {
   const router = useRouter();
 
@@ -32,7 +33,7 @@ export default function AuthCallback() {
           nonce: string;
         }>(idToken);
 
-        //Get ephemeral data from session storage
+        // Retrieve ephemeral key data from session storage for proof generation
         const ephemeralData = sessionStorage.getItem("zklogin_ephemeral");
         if (!ephemeralData) {
           throw new Error(
@@ -47,14 +48,14 @@ export default function AuthCallback() {
           publicKey,
         } = JSON.parse(ephemeralData);
 
-        //Verify nonce matches
+        // Verify nonce from JWT matches stored one to prevent replay attacks
         if (decodedJwt.nonce !== storedNonce) {
           throw new Error(
             `Nonce mismatch! Expected ${storedNonce}, got ${decodedJwt.nonce}`
           );
         }
 
-        // Get or generate user salt
+        // Get or generate user-specific salt for zkLogin address derivation
         let userSalt = sessionStorage.getItem("zklogin_salt");
         if (!userSalt) {
           // Generate random salt (16 bytes as string)
@@ -66,10 +67,10 @@ export default function AuthCallback() {
           console.log("Using existing salt");
         }
 
-        //Derive zkLogin address from JWT + salt
+        // Derive zkLogin address using JWT and salt
         const zkLoginAddress = jwtToAddress(idToken, userSalt);
 
-        //Call backend to get ZK proof i.e Zk Prover
+        // Request zero-knowledge proof from backend prover service
         const zkProofResponse = await fetch("/api/auth/zk-proof", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -92,7 +93,7 @@ export default function AuthCallback() {
 
         const zkProof = await zkProofResponse.json();
 
-        // Store authentication data
+        // Store authentication data in session for later use
         sessionStorage.setItem("zklogin_address", zkLoginAddress);
         sessionStorage.setItem("zklogin_email", decodedJwt.email || "");
         sessionStorage.setItem("zklogin_name", decodedJwt.name || "");
@@ -103,9 +104,10 @@ export default function AuthCallback() {
           description: `Welcome, ${decodedJwt.name}!`,
         });
 
-        // Redirect to zklogin
-
+        // Redirect to authenticated zkLogin page
         router.push("/zklogin");
+
+        // Redirect to zkLogin page after showing error
       } catch (error) {
         console.error("Auth callback error:", error);
         toast.error("Authentication Failed", {
