@@ -42,7 +42,7 @@ npm run dev
 -Wallet Mode: See your balance, send transactions, sign messages
 -Google Mode: Login with Google, see your profile and zkLogin address
 -Testing
-  -Get free testnet SUI: https://faucet.suiscan.xyz/  
+  -Get free testnet SUI: [faucet.suiscan.xyz/  ](https://faucet.sui.io)
 
 ## Tech Stack
 
