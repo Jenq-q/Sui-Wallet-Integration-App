@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sui Wallet dApp
 
-## Getting Started
+A web app that lets you connect your Sui wallet, send transactions, and login with Google - all without managing seed phrases.
 
-First, run the development server:
+## What Can You Do?
 
+- **Connect Your Wallet**: Link up to Sui Wallet, Ethos, or Suiet
+- **See Your Balance**: Check how much SUI you have in real-time
+- **Send SUI**: Transfer money to other addresses
+- **Login with Signature**: Sign a message to authenticate
+- **Login with Google**: Use zkLogin for passwordless Web3 access
+
+## What You'll Need
+
+- Node.js 18+
+- A Sui wallet extension
+- A Google account (optional, for zkLogin)
+
+## How to Run It
+
+1. Clone and install:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/your-username/sui-wallet-dapp.git
+cd sui-wallet-dapp
+npm install
 ```
+2. Create .env.local in your root directory:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_client_id_here
+Get a Client ID from Google Cloud Console if you want zkLogin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Start the dev server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash 
+npm run dev
+```
+4. Open http://localhost:3000
 
-## Learn More
+## How It Works
 
-To learn more about Next.js, take a look at the following resources:
+- Home Page: Choose how you want to login - wallet or Google
+- Wallet Mode: See your balance, send transactions, sign messages
+- Google Mode: Login with Google, see your profile and zkLogin address
+- Testing
+  -Get free testnet SUI: [faucet.suiscan.xyz/  ](https://faucet.sui.io)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Next.js  
+- Frontend:
 
-## Deploy on Vercel
+  - React 18
+  - TypeScript
+  - Tailwind CSS
+  - shadcn/ui
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Blockchain:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  - @mysten/sui (Sui SDK)
+  - @mysten/dapp-kit (wallet integration)
+
+- State Management & Data:
+
+  - @tanstack/react-query (React Query)
+  - React hooks (useState, useEffect, useRef)
+
+- Authentication:
+
+  - Google OAuth 2.0
+  - Wallet signature signing
+
+- Development:
+
+  - Node.js
+  - npm
+
+- Deployment:
+
+  - Vercel
+
